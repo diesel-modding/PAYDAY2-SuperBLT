@@ -15,6 +15,7 @@
 #include "threading/queue.h"
 #include "tweaker/wren_lua_interface.h"
 #include "tweaker/xmltweaker.h"
+#include "updater/restart.h"
 #include "util/util.h"
 
 #ifdef ENABLE_XAUDIO
@@ -753,6 +754,13 @@ namespace raidhook
 		return 1;
 	}
 
+	static int luaF_queue_restart(lua_State* L)
+	{
+		lua_pushboolean(L, QueueRestart());
+
+		return 1;
+	}
+
 	static int luaF_sd_identify(lua_State* L)
 	{
 		size_t len;
@@ -945,6 +953,7 @@ namespace blt
 				{"blt_info", luaF_blt_info},
 				{"blt_version", luaF_blt_version},
 				{"flush_log", luaF_flush_log},
+				{"queue_restart", luaF_queue_restart},
 
 				// Functions that are supposed to be in Lua, but are either omitted or implemented improperly (pcall)
 				{"pcall", luaF_pcall_proper}, // Lua pcall shouldn't print errors, however BLT's global pcall does
